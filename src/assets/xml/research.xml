@@ -179,6 +179,25 @@
 
   <!-- Working papers -->
   <wp>
+    <id>zero_leverage</id>
+    <title>Insured, not immune: Firm leverage, wages, and worker mobility</title>
+    <coauthors>Daniel A. Rettl and Alexander Schandlbauer</coauthors>
+    <date>November 2026</date>
+    <notes></notes>
+    <abstract><![CDATA[
+      How does financial conservatism affect worker wage and mobility responses to firm-level shocks? Using
+      Danish matched employer-employee data, we find a one-standard-deviation adverse shock lowers wages by
+      1.5% but barely affects them at persistently low-leverage firms. Yet employer-to-employer mobility rises
+      at least as much at low-leverage firms as elsewhere, especially after persistent shocks, consistent with
+      workers responding to deteriorating firm prospects despite wage protection. Wage insurance extends to
+      low-leverage firms with limited cash and profitability and is concentrated among larger, less
+      constrained ones, suggesting a role for unused borrowing capacity. Risk-averse workers move more after
+      adverse shocks, regardless of leverage.
+    ]]></abstract>
+    <media></media>
+    <doc>Zero_leverage.pdf</doc>
+  </wp>
+  <wp>
     <id>rto_refugees</id>
     <title>Randomized to opportunity: Measuring place effects for refugee children</title>
     <coauthors>N. Meltem Daysal, Joseph J. Doyle, Jr., Naeim S. Samandari, and Emil A. L. Simonsen</coauthors>
@@ -207,7 +226,7 @@
     <id>glp1_labor</id>
     <title>The labor market impacts of GLP-1s</title>
     <coauthors>N. Meltem Daysal, Camille J. Hillion Fredrickson, Ida Lykke Kristiansen, and Jonathan Zhang</coauthors>
-    <date>October 2026</date>
+    <date>November 2026</date>
     <status><![CDATA[Conditionally accepted at <em>American Economic Review: Insights</em>.]]></status>
     <notes>Also available as NBER Working Paper No. 35475.</notes>
     <abstract><![CDATA[
