@@ -121,25 +121,53 @@
       end
     end
 
-    -- Working-paper statuses that are printed (case-insensitive prefixes of the
-    -- status text with tags removed). Keep in sync with STATUS_PREFIXES in
-    -- src/_data/research.js.
-    STATUS_PREFIXES = {
-      "submitted",
+    -- Working-paper statuses, in same-month sort order (first = listed first).
+    -- A status is printed only if it starts with one of these (case-insensitive,
+    -- tags removed); anything else, or no status, sorts last and is not printed.
+    -- Keep in sync with STATUSES in src/_data/research.js.
+    STATUSES = {
+      "accepted at",
+      "conditionally accepted at",
+      "revised and resubmitted at",
       "revisions requested by",
       "reject and resubmit at",
-      "revised and resubmitted at",
-      "conditionally accepted at",
-      "accepted at"
+      "submitted"
     }
 
-    function shown_status(raw)
+    -- Position of a serialized <status> in STATUSES, or nil if not listed
+    function status_index(raw)
       local plain = raw:gsub("<!%[CDATA%[", ""):gsub("%]%]>", ""):gsub("<[^>]*>", "")
       plain = plain:gsub("^%s+", ""):lower()
-      for _, p in ipairs(STATUS_PREFIXES) do
-        if plain:sub(1, #p) == p then return true end
+      for i, p in ipairs(STATUSES) do
+        if plain:sub(1, #p) == p then return i end
       end
-      return false
+      return nil
+    end
+
+    function shown_status(raw)
+      return status_index(raw) ~= nil
+    end
+
+    function wp_field(node, name)
+      local el = node:query_selector(name)[1]
+      if el == nil then return "" end
+      return el:get_text()
+    end
+
+    function wp_date(node)
+      local s = wp_field(node, "date")
+      local year = tonumber(string.match(s, "%d%d%d%d")) or 0
+      local month = 0
+      for word in s:gmatch("%a+") do
+        if months[word:lower()] ~= nil then month = months[word:lower()] end
+      end
+      return year + month / 12
+    end
+
+    function status_rank(node)
+      local el = node:query_selector("status")[1]
+      if el == nil then return #STATUSES + 1 end
+      return status_index(obj:serialize(el)) or #STATUSES + 1
     end
 
     -- Link for an entry: the paper PDF on the website if present, else the DOI
@@ -247,34 +275,13 @@
       -- sort the entries
       tab = obj:query_selector(work_type)
       if work_type == "wp" then
+        -- newest first; same month: by status (order of STATUSES), then title A-Z
         table.sort(tab, function(a, b)
-            for _, el in ipairs(a:get_children()) do
-              if el:is_element() then
-                el_name = el:get_element_name()
-                el_text = el:get_text()
-                if el_name == "date" then
-                  year_sort = string.match(el_text, "%d%d%d%d")
-                  for word in el_text:gmatch("%w+") do
-                    if months[word:lower()] ~= nil then month_sort = months[word:lower()] end
-                  end
-                  dateA = year_sort + month_sort / 12
-                end
-              end
-            end
-            for _, el in ipairs(b:get_children()) do
-              if el:is_element() then
-                el_name = el:get_element_name()
-                el_text = el:get_text()
-                if el_name == "date" then
-                  year_sort = string.match(el_text, "%d%d%d%d")
-                  for word in el_text:gmatch("%w+") do
-                    if months[word:lower()] ~= nil then month_sort = months[word:lower()] end
-                  end
-                  dateB = year_sort + month_sort / 12
-                end
-              end
-            end
-            return dateA > dateB
+            local da, db = wp_date(a), wp_date(b)
+            if da ~= db then return da > db end
+            local ra, rb = status_rank(a), status_rank(b)
+            if ra ~= rb then return ra < rb end
+            return wp_field(a, "title"):lower() < wp_field(b, "title"):lower()
           end
         )
       end
@@ -302,7 +309,7 @@
                 then wp_text = wp_text .. "'' (with " .. el_text .. ")." 
                 else wp_text = wp_text .. ".''"
               end
-              -- status: only the statuses listed in STATUS_PREFIXES
+              -- status: only the statuses listed in STATUSES
               elseif el_name == "status" and el_text ~= "" and shown_status(obj:serialize(el)) then
                 el_text = obj:serialize(el)
                 el_text = parse_note(el_text)

@@ -16,7 +16,7 @@
  *   abstract — HTML (from CDATA); empty string if none
  *   status   — journal status of a working paper; shown in bold before the
  *              notes on the research page and after the date on the home
- *              page. Only statuses starting with one of STATUS_PREFIXES are
+ *              page. Only statuses starting with one of STATUSES are
  *              shown (e.g. "Submitted.", "Accepted at <em>Journal</em>.");
  *              anything else, such as "Currently revising.", is dropped
  *   media    — free text listing media coverage (outlet names, no links),
@@ -24,7 +24,7 @@
  *
  * Conventions (same as the previous client-side renderer):
  * - Each section is sorted by <date> descending; undated entries go last;
- *   ties broken by title A-Z.
+ *   ties broken by status (order of STATUSES), then title A-Z.
  * - <date> accepts "YYYY", "YYYY-MM", "YYYY-MM-DD", "Month YYYY", or
  *   "D Month YYYY". Year-only and day-level dates display as written.
  * - Any HTML inside <status>, <notes> or <abstract> must be wrapped in CDATA.
@@ -42,21 +42,27 @@ const { XMLParser } = require("fast-xml-parser");
 const XML_PATH = path.join(__dirname, "..", "assets", "xml", "research.xml");
 const MAX_FEATURED_WP = 3;
 
-// Working-paper statuses that are displayed (case-insensitive prefixes of the
-// status text with HTML tags removed). Keep in sync with STATUS_PREFIXES in
-// src/assets/CV/CV.tex.
-const STATUS_PREFIXES = [
-  "submitted",
+// Working-paper statuses, in same-date sort order (first = listed first).
+// A status is displayed only if it starts with one of these (case-insensitive,
+// tags removed); anything else, or no status, sorts last and is dropped.
+// Keep in sync with STATUSES in src/assets/CV/CV.tex.
+const STATUSES = [
+  "accepted at",
+  "conditionally accepted at",
+  "revised and resubmitted at",
   "revisions requested by",
   "reject and resubmit at",
-  "revised and resubmitted at",
-  "conditionally accepted at",
-  "accepted at"
+  "submitted"
 ];
 
-function shownStatus(s) {
+// Position of a status in STATUSES, or -1 if not listed
+function statusIndex(s) {
   const plain = s.replace(/<[^>]*>/g, "").trim().toLowerCase();
-  return STATUS_PREFIXES.some((p) => plain.startsWith(p)) ? s : "";
+  return STATUSES.findIndex((p) => plain.startsWith(p));
+}
+
+function shownStatus(s) {
+  return statusIndex(s) >= 0 ? s : "";
 }
 
 // ---------- Helpers ----------
@@ -249,12 +255,18 @@ function normalize(node, kind) {
   return it;
 }
 
+// Newest first; same date: by status (order of STATUSES), then title A-Z.
+function rank(status) {
+  const i = statusIndex(status);
+  return i < 0 ? STATUSES.length : i;
+}
+
 function sorted(items) {
   return items.slice().sort((a, b) => {
-    if (a.sortKey === b.sortKey) {
-      return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
-    }
-    return b.sortKey - a.sortKey;
+    if (a.sortKey !== b.sortKey) return b.sortKey - a.sortKey;
+    const ra = rank(a.status), rb = rank(b.status);
+    if (ra !== rb) return ra - rb;
+    return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
   });
 }
 
