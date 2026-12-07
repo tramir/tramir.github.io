@@ -3,7 +3,51 @@
 <research_info>
 
   <!-- Publications -->
-  
+
+  <pub>
+    <id>glp1_labor</id>
+    <title>The labor market impacts of GLP-1s</title>
+    <coauthors>N. Meltem Daysal, Camille J. Hillion Fredrickson, Ida Lykke Kristiansen, and Jonathan Zhang</coauthors>
+    <journal>American Economic Review: Insights</journal>
+    <date>November 2026</date>
+    <forthcoming>true</forthcoming>
+    <notes></notes>
+    <abstract><![CDATA[
+      We estimate the causal impacts of GLP-1 treatment on labor market outcomes using linked Danish
+      administrative data and a matched stacked difference-in-differences design. We compare patients who
+      initiate GLP-1 treatment during the first two years of Semaglutide availability to observably similar
+      patients who initiate four years later. We find that GLP-1 treatment reduces long-term sickness leave
+      days by 22.8%, leading to total economic benefits of approximately 1.5&ndash;2.2% of annual labor income
+      per employed individual. We do not detect statistically significant or economically meaningful impacts
+      on employment, labor force participation, or total income over four years.
+    ]]></abstract>
+    <media><![CDATA[<a href="https://cepr.org/voxeu/columns/glp-1-treatment-reduces-sickness-absence" target="_blank" rel="noopener">VoxEU</a>, Bloomberg, CBS News, New York Times, Washington Post]]></media>
+    <doc>GLP1_Labor.pdf</doc>
+    <featured>true</featured>
+  </pub>
+
+  <pub>
+    <id>employee_health_flu</id>
+    <title>Employee health and firm performance</title>
+    <coauthors>Daniel A. Rettl and Alexander Schandlbauer</coauthors>
+    <journal>Journal of Financial and Quantitative Analysis</journal>
+    <date>April 2026</date>
+    <forthcoming>true</forthcoming>
+    <notes></notes>
+    <abstract><![CDATA[
+      Using administrative data on the universe of firms in Denmark, we find that even temporary
+      and small health shocks to employee health like seasonal influenza can significantly reduce firm
+      profitability. The effects are driven by labor-intensive firms and decrease in firm size and
+      financial flexibility, suggesting that firms that are better able to shift resources can insulate 
+      themselves better. Our results indicate that employees are shielded from these negative effects, 
+      while owners (especially of small firms) see reduced dividends. Back-of-the-envelope calculations 
+      propose that all but the largest firms may benefit from subsidizing vaccination programs for 
+      their employees.
+    ]]></abstract>
+    <media>DR P1 Radio</media>
+    <doc>Flu.pdf</doc>
+  </pub>
+
   <pub>
     <id>bw_spillovers</id>
     <title>Spillover effects of early-life medical interventions</title>
@@ -95,7 +139,6 @@
     <media></media>
     <doc>NL_Homebirths.pdf</doc>
     <doi>10.1257/app.20120359</doi>
-    <featured>true</featured>
   </pub>
 
   <pub>
@@ -223,26 +266,6 @@
     <featured>true</featured>
   </wp>
 
-  <wp>
-    <id>glp1_labor</id>
-    <title>The labor market impacts of GLP-1s</title>
-    <coauthors>N. Meltem Daysal, Camille J. Hillion Fredrickson, Ida Lykke Kristiansen, and Jonathan Zhang</coauthors>
-    <date>November 2026</date>
-    <status><![CDATA[Conditionally accepted at <em>American Economic Review: Insights</em>.]]></status>
-    <notes>Also available as NBER Working Paper No. 35475.</notes>
-    <abstract><![CDATA[
-      We estimate the causal impacts of GLP-1 treatment on labor market outcomes using linked Danish
-      administrative data and a matched stacked difference-in-differences design. We compare patients who
-      initiate GLP-1 treatment during the first two years of Semaglutide availability to observably similar
-      patients who initiate four years later. We find that GLP-1 treatment reduces long-term sickness leave
-      days by 22.8%, leading to total economic benefits of approximately 1.5&ndash;2.2% of annual labor income
-      per employed individual. We do not detect statistically significant or economically meaningful impacts
-      on employment, labor force participation, or total income over four years.
-    ]]></abstract>
-    <media><![CDATA[<a href="https://cepr.org/voxeu/columns/glp-1-treatment-reduces-sickness-absence" target="_blank" rel="noopener">VoxEU</a>, Bloomberg, CBS News, New York Times, Washington Post]]></media>
-    <doc>GLP1_Labor.pdf</doc>
-    <featured>true</featured>
-  </wp>
 
   <wp>
     <id>mh_penalty</id>
@@ -315,27 +338,6 @@
     <doc>Screening.pdf</doc>
   </wp>
 
-  <wp>
-    <id>employee_health_flu</id>
-    <title>Employee health and firm performance</title>
-    <coauthors>Daniel A. Rettl and Alexander Schandlbauer</coauthors>
-    <date>April 2026</date>
-    <status><![CDATA[Accepted at <em>Journal of Financial and Quantitative Analysis</em>.]]></status>
-    <notes>An earlier version is available as IZA Discussion Paper No. 15147</notes>
-    <abstract><![CDATA[
-      Using administrative data on the universe of firms in Denmark, we find that even temporary
-      and small health shocks to employee health like seasonal influenza can significantly reduce firm
-      profitability. The effects are driven by labor-intensive firms and decrease in firm size and
-      financial flexibility, suggesting that firms that are better able to shift resources can insulate 
-      themselves better. Our results indicate that employees are shielded from these negative effects, 
-      while owners (especially of small firms) see reduced dividends. Back-of-the-envelope calculations 
-      propose that all but the largest firms may benefit from subsidizing vaccination programs for 
-      their employees.
-    ]]></abstract>
-    <media>DR P1 Radio</media>
-    <doc>Flu.pdf</doc>
-    <featured>true</featured>
-  </wp>
 
   <!-- Hidden for now
   <wp>

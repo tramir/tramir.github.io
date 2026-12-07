@@ -148,6 +148,14 @@
       return status_index(raw) ~= nil
     end
 
+    -- <flag/> or <flag>true</flag> is true; absent, false, no or 0 is false
+    function is_set(node, name)
+      local el = node:query_selector(name)[1]
+      if el == nil then return false end
+      local v = el:get_text():gsub("%s", ""):lower()
+      return not (v == "false" or v == "no" or v == "0")
+    end
+
     function wp_field(node, name)
       local el = node:query_selector(name)[1]
       if el == nil then return "" end
@@ -230,13 +238,23 @@
       )
       for _, wp in ipairs(tab) do
         wp_text = ""
+        -- forthcoming: "Forthcoming" in the margin instead of the year, no date
+        local fc = is_set(wp, "forthcoming")
         for _, el in ipairs(wp:get_children()) do
           if el:is_element() then
             el_text = el:get_text()
             el_text = el_text:gsub("&", "\\&")
             el_name = el:get_element_name()
 
-            if el_name == "date" then
+            if el_name == "date" and fc then
+              if year ~= "Forthcoming" then
+                year = "Forthcoming"
+                -- broken by hand over two lines, right-aligned with the years
+                wp_text = "Forth-\\break coming & " .. wp_text
+              else
+                wp_text = "&" .. wp_text
+              end
+            elseif el_name == "date" then
               if string.match(el_text, "%d%d%d%d") ~= year 
               then 
                 if string.match(el_text, "%d+") == nil 

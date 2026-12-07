@@ -33,6 +33,9 @@
  *   <doi> is a bare DOI (linked via doi.org) or a full URL.
  * - <featured/> or <featured>true</featured> marks a <pub>/<wp> for the
  *   home page. Featured working papers are capped at MAX_FEATURED_WP.
+ * - <forthcoming>true</forthcoming> marks an accepted <pub> with no volume
+ *   yet: it prints "Journal, forthcoming" and no date. Its <date> (that of
+ *   the last working-paper version) is still used for sorting.
  */
 
 const fs = require("fs");
@@ -159,8 +162,14 @@ function titleAndCoauthors(it, linked) {
 }
 
 // **Title** (with Coauthors). **_Journal_** vol(issue), pages, Month Year. Notes.
+// Forthcoming: **Title** (with Coauthors). **_Journal_**, forthcoming. Notes.
 function linePub(it) {
   let s = titleAndCoauthors(it);
+  if (it.forthcoming) {
+    s += ". <strong><em>" + escapeHTML(it.journal) + "</em></strong>, forthcoming.";
+    if (it.notes) s += " " + it.notes;
+    return ensureFinalPeriod(s.trim());
+  }
   const parts = [];
   if (it.journal) parts.push("<strong><em>" + escapeHTML(it.journal) + "</em></strong>");
 
@@ -197,10 +206,10 @@ function lineWIP(it) {
   return ensureFinalPeriod(s.trim());
 }
 
-// Home page: **Title** (with Coauthors). _Journal_, Year.
+// Home page: **Title** (with Coauthors). _Journal_, Year (or forthcoming).
 function shortPub(it) {
   let s = titleAndCoauthors(it, true) + ".";
-  const year = yearOnly(it.date);
+  const year = it.forthcoming ? "forthcoming" : yearOnly(it.date);
   if (it.journal) {
     s += " <em>" + escapeHTML(it.journal) + "</em>";
     if (year) s += ", " + year;
@@ -223,9 +232,10 @@ function shortWP(it) {
 }
 
 // ---------- Normalization ----------
-function isFeatured(node) {
-  if (!("featured" in node)) return false;
-  const v = text(node.featured).toLowerCase();
+// <flag/> or <flag>true</flag> is true; absent, false, no or 0 is false
+function isSet(node, name) {
+  if (!(name in node)) return false;
+  const v = text(node[name]).toLowerCase();
   return !(v === "false" || v === "no" || v === "0");
 }
 
@@ -246,7 +256,8 @@ function normalize(node, kind) {
     appendix: resolvePath(text(node.appendix), "doc"),
     replication: resolvePath(text(node.replication), "replication"),
     doiUrl: doiUrl(text(node.doi)),
-    featured: isFeatured(node)
+    featured: isSet(node, "featured"),
+    forthcoming: isSet(node, "forthcoming")
   };
   it.url = it.id ? "/research/#" + it.id : "";
   it.sortKey = parseDateValue(it.date);
