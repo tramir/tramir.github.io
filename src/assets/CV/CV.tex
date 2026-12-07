@@ -272,7 +272,10 @@
                 else wp_text = wp_text .. ",'' "
               end
               elseif el_name == "journal" and el_text ~= "" then wp_text = wp_text .. "\\emph{" .. el_text .. "}"
-              elseif el_name == "vol_issue" and el_text ~= "" then wp_text = wp_text .. " " .. el_text .. ": "
+              elseif el_name == "vol_issue" and el_text ~= "" then
+                -- "vol: pages"; no colon when there are no pages (e.g., a publisher for a book chapter)
+                wp_text = wp_text .. " " .. el_text
+                if wp_field(wp, "pages") ~= "" then wp_text = wp_text .. ": " end
               elseif el_name == "pages" and el_text ~= "" then wp_text = wp_text .. el_text:gsub("(%d+)-(%d+)", "%1--%2")
               elseif el_name == "notes" and el_text ~= "" then
                 el_text = obj:serialize(el)
